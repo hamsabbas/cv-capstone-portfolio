@@ -27,7 +27,20 @@ try:
 except AttributeError:
     pass
 DICT = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
-DET = cv2.aruco.ArucoDetector(DICT, cv2.aruco.DetectorParameters())
+_DET = cv2.aruco.ArucoDetector(DICT, cv2.aruco.DetectorParameters())
+
+
+class _Detector:
+    """Same result on every OpenCV version: ids is None when no marker is found
+    (newer versions return an empty array / empty tuple instead of None)."""
+    def detectMarkers(self, gray):
+        corners, ids, rej = _DET.detectMarkers(gray)
+        if ids is None or len(ids) == 0 or len(corners) == 0:
+            return (), None, rej
+        return corners, ids, rej
+
+
+DET = _Detector()
 
 
 def intrinsics(w, h, calib=None, hfov=69.0):
