@@ -1,0 +1,142 @@
+{
+  "scenes": [
+    {
+      "scene": "scene1",
+      "shots": 3,
+      "exposure_times": [
+        0.00637,
+        1.0,
+        2.05652
+      ],
+      "channel_gains_BGR": [
+        [
+          0.0057,
+          0.0068,
+          0.0066
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.8363,
+          2.0461,
+          2.2872
+        ]
+      ],
+      "times_source": "estimated",
+      "alignment": [
+        {
+          "inliers": 760,
+          "shift_px": 72.8
+        },
+        {
+          "inliers": null,
+          "shift_px": 0.0
+        },
+        {
+          "inliers": 336,
+          "shift_px": 84.7
+        }
+      ],
+      "clipped_pct_middle_exposure": 0.17,
+      "clipped_pct_hdr": 0.0,
+      "clipped_pct_mertens": 0.03,
+      "detail_middle_exposure": 7.15,
+      "detail_hdr": 7.86
+    },
+    {
+      "scene": "scene2",
+      "shots": 3,
+      "exposure_times": [
+        0.00778,
+        1.0,
+        1.62208
+      ],
+      "channel_gains_BGR": [
+        [
+          0.01,
+          0.0072,
+          0.0061
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.6338,
+          1.6212,
+          1.6112
+        ]
+      ],
+      "times_source": "estimated",
+      "alignment": [
+        {
+          "inliers": 409,
+          "shift_px": 82.5
+        },
+        {
+          "inliers": null,
+          "shift_px": 0.0
+        },
+        {
+          "inliers": 1041,
+          "shift_px": 32.2
+        }
+      ],
+      "clipped_pct_middle_exposure": 0.05,
+      "clipped_pct_hdr": 0.0,
+      "clipped_pct_mertens": 0.04,
+      "detail_middle_exposure": 9.01,
+      "detail_hdr": 11.97
+    },
+    {
+      "scene": "scene3",
+      "shots": 3,
+      "exposure_times": [
+        0.00697,
+        1.0,
+        1.7488
+      ],
+      "channel_gains_BGR": [
+        [
+          0.0051,
+          0.0073,
+          0.0086
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.182,
+          1.8727,
+          2.1917
+        ]
+      ],
+      "times_source": "estimated",
+      "alignment": [
+        {
+          "inliers": 543,
+          "shift_px": 95.3
+        },
+        {
+          "inliers": null,
+          "shift_px": 0.0
+        },
+        {
+          "inliers": 592,
+          "shift_px": 95.0
+        }
+      ],
+      "clipped_pct_middle_exposure": 0.04,
+      "clipped_pct_hdr": 0.0,
+      "clipped_pct_mertens": 0.14,
+      "detail_middle_exposure": 10.85,
+      "detail_hdr": 11.79
+    }
+  ]
+}
