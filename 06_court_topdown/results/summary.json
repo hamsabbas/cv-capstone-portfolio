@@ -1,0 +1,70 @@
+{
+  "indoor_window.png": {
+    "approx_corners": [
+      [
+        140.0,
+        992.0
+      ],
+      [
+        550.0,
+        1146.0
+      ],
+      [
+        782.0,
+        893.0
+      ],
+      [
+        450.0,
+        812.0
+      ]
+    ],
+    "refined_corners": [
+      [
+        138.5,
+        992.0999755859375
+      ],
+      [
+        550.0999755859375,
+        1155.0
+      ],
+      [
+        792.7999877929688,
+        890.5
+      ],
+      [
+        444.70001220703125,
+        809.5
+      ]
+    ],
+    "corner_shift_px": [
+      1.5,
+      9.0,
+      11.100000381469727,
+      5.900000095367432
+    ],
+    "line_pixels_per_side": [
+      "535 px (yellow line)",
+      "3592 px (yellow line)",
+      "2261 px (yellow line)",
+      "1960 px (yellow line)"
+    ],
+    "arc_fit_pct": {
+      "free-throw circle": 100.0,
+      "restricted arc": 100.0,
+      "3-point arc": 79.3
+    },
+    "arc_fit_pct_unrefined": {
+      "free-throw circle": 100.0,
+      "restricted arc": 100.0,
+      "3-point arc": 77.4
+    },
+    "mean_arc_fit_pct": 93.1,
+    "mean_arc_fit_pct_unrefined": 92.5,
+    "points_m": {
+      "hoop": [
+        -5.21,
+        9.02
+      ]
+    }
+  }
+}

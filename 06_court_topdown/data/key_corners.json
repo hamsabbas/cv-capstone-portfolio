@@ -1,0 +1,29 @@
+{
+ "_note": "Approximate key corners (pixels), given once per camera position: baseline end 1, baseline end 2, free-throw line end 2, free-throw line end 1. Two corners here are hidden (stanchion, window frame), so they are estimates; the program snaps every side to the real painted line and recomputes each corner as the intersection of two lines.",
+ "indoor_window.png": {
+  "corners": [
+   [
+    140,
+    992
+   ],
+   [
+    550,
+    1146
+   ],
+   [
+    782,
+    893
+   ],
+   [
+    450,
+    812
+   ]
+  ],
+  "points": {
+   "hoop": [
+    414,
+    716
+   ]
+  }
+ }
+}
