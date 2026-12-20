@@ -1,0 +1,207 @@
+{
+  "images": 14,
+  "pages_found_automatically": 14,
+  "success_rate": 1.0,
+  "mean_page_fit_iou": 0.972,
+  "median_ruled_line_tilt_deg": 0.26,
+  "max_ruled_line_tilt_deg": 0.72,
+  "baseline_max_tilt_deg": 15.45,
+  "per_image": [
+    {
+      "image": "1.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.986)",
+      "page_fit_iou": 0.986,
+      "ruled_line_tilt_deg": 0.39,
+      "ruled_lines": 60,
+      "baseline_contour_only_tilt_deg": 1.32,
+      "size": [
+        891,
+        1306
+      ],
+      "seconds": 0.53
+    },
+    {
+      "image": "10.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.948)",
+      "page_fit_iou": 0.948,
+      "ruled_line_tilt_deg": 0.72,
+      "ruled_lines": 65,
+      "baseline_contour_only_tilt_deg": 15.45,
+      "size": [
+        918,
+        1493
+      ],
+      "seconds": 0.573
+    },
+    {
+      "image": "11.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.988)",
+      "page_fit_iou": 0.988,
+      "ruled_line_tilt_deg": 0.47,
+      "ruled_lines": 57,
+      "baseline_contour_only_tilt_deg": 7.82,
+      "size": [
+        893,
+        1229
+      ],
+      "seconds": 0.507
+    },
+    {
+      "image": "12.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.977)",
+      "page_fit_iou": 0.977,
+      "ruled_line_tilt_deg": 0.5,
+      "ruled_lines": 60,
+      "baseline_contour_only_tilt_deg": 2.01,
+      "size": [
+        881,
+        1219
+      ],
+      "seconds": 0.677
+    },
+    {
+      "image": "13.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.992)",
+      "page_fit_iou": 0.992,
+      "ruled_line_tilt_deg": 0.19,
+      "ruled_lines": 58,
+      "baseline_contour_only_tilt_deg": 5.34,
+      "size": [
+        856,
+        1206
+      ],
+      "seconds": 0.443
+    },
+    {
+      "image": "14.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.994)",
+      "page_fit_iou": 0.994,
+      "ruled_line_tilt_deg": 0.24,
+      "ruled_lines": 60,
+      "baseline_contour_only_tilt_deg": 2.25,
+      "size": [
+        992,
+        1230
+      ],
+      "seconds": 0.434
+    },
+    {
+      "image": "2.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.958)",
+      "page_fit_iou": 0.958,
+      "ruled_line_tilt_deg": 0.25,
+      "ruled_lines": 53,
+      "baseline_contour_only_tilt_deg": 4.73,
+      "size": [
+        997,
+        1517
+      ],
+      "seconds": 0.542
+    },
+    {
+      "image": "3.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.979)",
+      "page_fit_iou": 0.979,
+      "ruled_line_tilt_deg": 0.31,
+      "ruled_lines": 57,
+      "baseline_contour_only_tilt_deg": 0.42,
+      "size": [
+        1037,
+        1401
+      ],
+      "seconds": 0.427
+    },
+    {
+      "image": "4.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.926)",
+      "page_fit_iou": 0.926,
+      "ruled_line_tilt_deg": 0.26,
+      "ruled_lines": 71,
+      "baseline_contour_only_tilt_deg": 0.27,
+      "size": [
+        926,
+        1400
+      ],
+      "seconds": 0.353
+    },
+    {
+      "image": "5.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.989)",
+      "page_fit_iou": 0.989,
+      "ruled_line_tilt_deg": 0.22,
+      "ruled_lines": 88,
+      "baseline_contour_only_tilt_deg": 0.29,
+      "size": [
+        846,
+        1477
+      ],
+      "seconds": 0.478
+    },
+    {
+      "image": "6.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.942)",
+      "page_fit_iou": 0.942,
+      "ruled_line_tilt_deg": 0.5,
+      "ruled_lines": 45,
+      "baseline_contour_only_tilt_deg": 0.38,
+      "size": [
+        1119,
+        1344
+      ],
+      "seconds": 0.33
+    },
+    {
+      "image": "7.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.989)",
+      "page_fit_iou": 0.989,
+      "ruled_line_tilt_deg": 0.26,
+      "ruled_lines": 85,
+      "baseline_contour_only_tilt_deg": 1.72,
+      "size": [
+        927,
+        1402
+      ],
+      "seconds": 0.633
+    },
+    {
+      "image": "8.jpg",
+      "found": true,
+      "method": "brightness-mask (fit 0.990)",
+      "page_fit_iou": 0.99,
+      "ruled_line_tilt_deg": 0.19,
+      "ruled_lines": 59,
+      "baseline_contour_only_tilt_deg": 0.46,
+      "size": [
+        1141,
+        1177
+      ],
+      "seconds": 0.279
+    },
+    {
+      "image": "9.jpg",
+      "found": true,
+      "method": "otsu-mask (fit 0.951)",
+      "page_fit_iou": 0.951,
+      "ruled_line_tilt_deg": 0.26,
+      "ruled_lines": 66,
+      "baseline_contour_only_tilt_deg": 0.26,
+      "size": [
+        951,
+        1506
+      ],
+      "seconds": 0.298
+    }
+  ]
+}

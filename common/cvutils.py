@@ -119,7 +119,7 @@ def find_quad(img: np.ndarray, min_area_frac: float = 0.15) -> tuple[np.ndarray 
     lines = cv2.HoughLinesP(edges, 1, np.pi / 180, 80, minLineLength=min(img.shape[:2]) // 4, maxLineGap=20)
     if lines is None:
         return None, "none"
-    lines = lines[:, 0, :].astype(float)
+    lines = lines.reshape(-1, 4).astype(float)
     horiz = [l for l in lines if abs(l[3] - l[1]) < abs(l[2] - l[0])]
     vert = [l for l in lines if abs(l[3] - l[1]) >= abs(l[2] - l[0])]
     if len(horiz) < 2 or len(vert) < 2:
