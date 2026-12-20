@@ -1,0 +1,17 @@
+{
+  "dataset": "AHCD (28 letters, official split)",
+  "train": 13440,
+  "test": 3360,
+  "hog_knn_accuracy": 0.6062,
+  "mobilenetv2_frozen_accuracy": 0.6393,
+  "mobilenetv2_finetuned_accuracy": 0.6482,
+  "accuracy_delta_points_vs_knn": 4.2,
+  "most_confused": [
+    "theh -> teh: 92",
+    "jeem -> hah: 75",
+    "dal -> thal: 61",
+    "beh -> teh: 49",
+    "ghain -> ain: 47"
+  ],
+  "smoke_test": false
+}
