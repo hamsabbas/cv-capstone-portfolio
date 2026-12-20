@@ -1,0 +1,82 @@
+{
+  "images": 5,
+  "mean": {
+    "psnr_bilinear": 28.87,
+    "ms_bilinear": 35.56,
+    "psnr_opencv": 28.9,
+    "ms_opencv": 28.56,
+    "psnr_opencv_ea": 28.94,
+    "ms_opencv_ea": 27.44,
+    "psnr_vng": 28.18,
+    "ms_vng": 34.6,
+    "psnr_wb_none": 20.51,
+    "psnr_wb_whitepatch": 32.28
+  },
+  "per_image": [
+    {
+      "image": "coins.jpg",
+      "psnr_bilinear": 30.28,
+      "ms_bilinear": 36.1,
+      "psnr_opencv": 30.32,
+      "ms_opencv": 28.9,
+      "psnr_opencv_ea": 30.34,
+      "ms_opencv_ea": 30.3,
+      "psnr_vng": 29.39,
+      "ms_vng": 35.3,
+      "psnr_wb_none": 20.04,
+      "psnr_wb_whitepatch": 31.98
+    },
+    {
+      "image": "fruit_banana_lemon.jpg",
+      "psnr_bilinear": 28.85,
+      "ms_bilinear": 39.2,
+      "psnr_opencv": 28.88,
+      "ms_opencv": 30.6,
+      "psnr_opencv_ea": 28.9,
+      "ms_opencv_ea": 29.6,
+      "psnr_vng": 27.9,
+      "ms_vng": 38.3,
+      "psnr_wb_none": 20.39,
+      "psnr_wb_whitepatch": 33.34
+    },
+    {
+      "image": "fruit_mango_orange.jpg",
+      "psnr_bilinear": 24.56,
+      "ms_bilinear": 37.6,
+      "psnr_opencv": 24.57,
+      "ms_opencv": 31.3,
+      "psnr_opencv_ea": 24.57,
+      "ms_opencv_ea": 23.2,
+      "psnr_vng": 24.18,
+      "ms_vng": 30.2,
+      "psnr_wb_none": 21.34,
+      "psnr_wb_whitepatch": 32.36
+    },
+    {
+      "image": "handwriting.jpg",
+      "psnr_bilinear": 32.45,
+      "ms_bilinear": 27.8,
+      "psnr_opencv": 32.49,
+      "ms_opencv": 21.4,
+      "psnr_opencv_ea": 32.69,
+      "ms_opencv_ea": 23.5,
+      "psnr_vng": 32.1,
+      "ms_vng": 31.6,
+      "psnr_wb_none": 19.51,
+      "psnr_wb_whitepatch": 32.94
+    },
+    {
+      "image": "notebook_page.jpg",
+      "psnr_bilinear": 28.22,
+      "ms_bilinear": 37.1,
+      "psnr_opencv": 28.25,
+      "ms_opencv": 30.6,
+      "psnr_opencv_ea": 28.21,
+      "ms_opencv_ea": 30.6,
+      "psnr_vng": 27.31,
+      "ms_vng": 37.6,
+      "psnr_wb_none": 21.29,
+      "psnr_wb_whitepatch": 30.76
+    }
+  ]
+}
