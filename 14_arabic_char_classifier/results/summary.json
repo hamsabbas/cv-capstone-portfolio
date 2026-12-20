@@ -1,20 +1,18 @@
 {
   "dataset": "AHCD (28 letters, official split)",
-  "version": "v2 (dots kept)",
   "train": 13440,
   "test": 3360,
   "hog_knn_accuracy": 0.7119,
   "hog_dots_knn_accuracy": 0.825,
   "dot_weight": 1,
   "mobilenetv2_frozen_accuracy": 0.8589,
-  "mobilenetv2_finetuned_accuracy": 0.9518,
-  "accuracy_delta_points_vs_knn": 12.7,
+  "mobilenetv2_finetuned_accuracy": 0.9619,
+  "accuracy_delta_points_vs_knn": 13.7,
   "most_confused": [
-    "noon -> teh: 10",
-    "zain -> thal: 9",
-    "zah -> tah: 9",
-    "ghain -> khah: 9",
-    "dad -> sad: 8"
-  ],
-  "smoke_test": false
+    "theh -> teh: 10",
+    "zah -> tah: 6",
+    "zain -> thal: 5",
+    "zain -> reh: 5",
+    "qaf -> feh: 5"
+  ]
 }

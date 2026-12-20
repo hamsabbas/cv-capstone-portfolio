@@ -1,0 +1,63 @@
+{
+  "photos": 4,
+  "segmentation_letter_count_right": "4/4 photos",
+  "segmentation_word_count_right": "2/2 photos",
+  "char_acc_knn": 0.6996,
+  "char_acc_cnn": 0.8632,
+  "word_acc_knn": 0.35,
+  "word_acc_cnn": 0.65,
+  "per_photo": [
+    {
+      "image": "alphabet_1.jpg",
+      "kind": "alphabet",
+      "letters_written": 28,
+      "letters_segmented": 28,
+      "words_written": 1,
+      "words_segmented": 7,
+      "char_acc_knn": 0.5714,
+      "read_knn": "ابتتخحخلذررطفصرططعغفككلمذهرب",
+      "char_acc_cnn": 0.8571,
+      "read_cnn": "ابتثجحخرزرزسشصزطظعغففكلمنهوي"
+    },
+    {
+      "image": "alphabet_2.jpg",
+      "kind": "alphabet",
+      "letters_written": 28,
+      "letters_segmented": 28,
+      "words_written": 1,
+      "words_segmented": 7,
+      "char_acc_knn": 0.6786,
+      "read_knn": "ابتتجحخلذراطهصضططعغففكلمذهري",
+      "char_acc_cnn": 0.8214,
+      "read_cnn": "ابتثجحخرزززسشصضطظعغففكلمنهزي"
+    },
+    {
+      "image": "words_1.jpg",
+      "kind": "words",
+      "letters_written": 31,
+      "letters_segmented": 31,
+      "words_written": 10,
+      "words_segmented": 10,
+      "char_acc_knn": 0.7419,
+      "word_acc_knn": 0.3,
+      "read_knn": "كتاس فلم شمص مصر غزال اهب ثاب ضيخ عين حظ",
+      "char_acc_cnn": 0.871,
+      "word_acc_cnn": 0.6,
+      "read_cnn": "كتاب قلم شمس مصر غزال زهب قوب ضيق عيت خط"
+    },
+    {
+      "image": "words_2.jpg",
+      "kind": "words",
+      "letters_written": 31,
+      "letters_segmented": 31,
+      "words_written": 10,
+      "words_segmented": 10,
+      "char_acc_knn": 0.8065,
+      "word_acc_knn": 0.4,
+      "read_knn": "كتاب فلم شمو مصر غزال اهب ثاب ضيخ عين خظ",
+      "char_acc_cnn": 0.9032,
+      "word_acc_cnn": 0.7,
+      "read_cnn": "كتاب قلم شمس مصر غزال زهب ثوب ضيق عيت خط"
+    }
+  ]
+}
