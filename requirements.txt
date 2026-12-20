@@ -2,5 +2,9 @@ opencv-python==5.0.0.93
 numpy==2.5.3
 pillow==13.0.0
 matplotlib==3.11.2
+# Project 14 (Arabic characters): run it in Google Colab, which already has these
+scikit-image==0.26.0
+scikit-learn==1.9.1
+# tensorflow  (Project 14 CNN; preinstalled in Colab, use a T4 GPU runtime)
 # optional: interactive ISP demo (11_isp_demo/app.py)
 # gradio
