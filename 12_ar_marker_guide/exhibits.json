@@ -1,0 +1,5 @@
+{
+  "0": {"title": "MSA University - Engineering", "lines": ["Computer Systems Engineering", "CSE381 Computer Vision lab"]},
+  "1": {"title": "CSE381 Capstone Portfolio", "lines": ["10 computer vision projects", "by Hams Abbas"]},
+  "2": {"title": "Project 12 - AR Guide", "lines": ["ArUco marker + solvePnP", "each marker has its own card"]}
+}

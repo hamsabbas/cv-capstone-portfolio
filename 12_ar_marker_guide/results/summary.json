@@ -1,0 +1,57 @@
+{
+  "frames": 719,
+  "frames_with_marker": 719,
+  "detection_rate_pct": 100.0,
+  "mean_reprojection_error_px": 0.549,
+  "distance_range_cm": [
+    27,
+    45
+  ],
+  "frames_per_marker_id": {
+    "0": 719
+  },
+  "frames_with_2_or_more_markers": 0,
+  "intrinsics": "self-calibrated from this video (Zhang's method on the marker)",
+  "self_calibration": {
+    "views": 119,
+    "rms_px": 0.43,
+    "focal_px": 776.3,
+    "focal_px_two_halves": [
+      777.3,
+      775.2
+    ],
+    "long_side_fov_deg": 63.5,
+    "view_tilt_deg": [
+      0.0,
+      20.2
+    ]
+  },
+  "marker_side_cm": 10.0,
+  "a4_check_cm": {
+    "frames": 31,
+    "true": [
+      21.0,
+      29.7
+    ],
+    "measured_mean": [
+      20.96,
+      30.97
+    ],
+    "measured_std": [
+      0.88,
+      0.63
+    ],
+    "measured_median": [
+      21.55,
+      30.57
+    ],
+    "mean_abs_error_cm": [
+      0.83,
+      1.27
+    ],
+    "mean_abs_error_pct": [
+      4.0,
+      4.3
+    ]
+  }
+}
