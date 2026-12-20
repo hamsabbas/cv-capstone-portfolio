@@ -1,0 +1,6 @@
+opencv-python==5.0.0.93
+numpy==2.5.3
+pillow==13.0.0
+matplotlib==3.11.2
+# optional: interactive ISP demo (11_isp_demo/app.py)
+# gradio

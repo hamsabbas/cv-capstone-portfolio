@@ -1,0 +1,21 @@
+# One answer per line (A-D), question 1 first. Edit to match the quiz you set.
+A
+C
+B
+D
+A
+B
+C
+D
+A
+B
+C
+D
+B
+A
+D
+C
+B
+A
+C
+D
