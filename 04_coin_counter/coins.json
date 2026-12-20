@@ -1,0 +1,11 @@
+{
+  "_note": "Diameters measured with a ruler (mm). 'look' = colour pattern used by the classifier.",
+  "denominations": [
+    {"name": "1 EGP", "value": 1.00, "diameter_mm": 25.0, "look": "bimetal"},
+    {"name": "50 pt", "value": 0.50, "diameter_mm": 23.0, "look": "brass"},
+    {"name": "25 pt", "value": 0.25, "diameter_mm": 21.0, "look": "silver"}
+  ],
+  "silver_max_saturation": 80,
+  "bimetal_max_ring_ratio": 0.70,
+  "size_check_mm": 3.0
+}

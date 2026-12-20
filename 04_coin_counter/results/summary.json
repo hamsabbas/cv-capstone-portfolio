@@ -1,0 +1,477 @@
+{
+  "images": 6,
+  "sheets_found": 6,
+  "coins_detected": 24,
+  "size_only_agrees_with_colour": "14/24",
+  "measured_diameter_mm": {
+    "1 EGP": {
+      "n": 9,
+      "mean": 26.36,
+      "std": 0.76
+    },
+    "25 pt": {
+      "n": 3,
+      "mean": 21.81,
+      "std": 0.39
+    },
+    "50 pt": {
+      "n": 12,
+      "mean": 24.47,
+      "std": 0.5
+    }
+  },
+  "per_image": [
+    {
+      "image": "p1.jpg",
+      "sheet_found": true,
+      "coins": 4,
+      "total_egp": 2.75,
+      "by_type": {
+        "1 EGP": 2,
+        "50 pt": 1,
+        "25 pt": 1
+      },
+      "size_check_failed": 0,
+      "detail": [
+        {
+          "x": 235.8000030517578,
+          "y": 927.0000610351562,
+          "r_px": 54.540000915527344,
+          "diameter_mm": 27.27,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 167.8,
+          "sat_ring": 77.6,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 558.6000366210938,
+          "y": 256.20001220703125,
+          "r_px": 43.94000053405762,
+          "diameter_mm": 21.97,
+          "label": "25 pt",
+          "value": 0.25,
+          "look": "silver",
+          "sat_centre": 46.8,
+          "sat_ring": 50.4,
+          "size_check_ok": true,
+          "label_by_size_only": "25 pt"
+        },
+        {
+          "x": 267.0,
+          "y": 485.4000244140625,
+          "r_px": 48.739999771118164,
+          "diameter_mm": 24.37,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 127.0,
+          "sat_ring": 129.9,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 565.800048828125,
+          "y": 690.6000366210938,
+          "r_px": 51.10000038146973,
+          "diameter_mm": 25.55,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 136.5,
+          "sat_ring": 43.1,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        }
+      ],
+      "true_total": 2.75,
+      "correct": true,
+      "true_counts": {
+        "1 EGP": 2,
+        "50 pt": 1,
+        "25 pt": 1
+      },
+      "coins_right": 4,
+      "coins_true": 4
+    },
+    {
+      "image": "p2.jpg",
+      "sheet_found": true,
+      "coins": 4,
+      "total_egp": 2.25,
+      "by_type": {
+        "1 EGP": 1,
+        "50 pt": 2,
+        "25 pt": 1
+      },
+      "size_check_failed": 0,
+      "detail": [
+        {
+          "x": 238.20001220703125,
+          "y": 928.2000122070312,
+          "r_px": 55.28000068664551,
+          "diameter_mm": 27.64,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 172.6,
+          "sat_ring": 77.0,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 564.6000366210938,
+          "y": 707.4000244140625,
+          "r_px": 47.619998931884766,
+          "diameter_mm": 23.81,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 134.1,
+          "sat_ring": 138.6,
+          "size_check_ok": true,
+          "label_by_size_only": "50 pt"
+        },
+        {
+          "x": 561.0,
+          "y": 265.8000183105469,
+          "r_px": 44.380001068115234,
+          "diameter_mm": 22.19,
+          "label": "25 pt",
+          "value": 0.25,
+          "look": "silver",
+          "sat_centre": 45.0,
+          "sat_ring": 52.3,
+          "size_check_ok": true,
+          "label_by_size_only": "50 pt"
+        },
+        {
+          "x": 268.20001220703125,
+          "y": 486.6000061035156,
+          "r_px": 49.63999938964844,
+          "diameter_mm": 24.82,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 129.7,
+          "sat_ring": 133.5,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        }
+      ],
+      "true_total": 2.25,
+      "correct": true,
+      "true_counts": {
+        "1 EGP": 1,
+        "50 pt": 2,
+        "25 pt": 1
+      },
+      "coins_right": 4,
+      "coins_true": 4
+    },
+    {
+      "image": "p3.jpg",
+      "sheet_found": true,
+      "coins": 4,
+      "total_egp": 3.0,
+      "by_type": {
+        "1 EGP": 2,
+        "50 pt": 2,
+        "25 pt": 0
+      },
+      "size_check_failed": 0,
+      "detail": [
+        {
+          "x": 562.2000122070312,
+          "y": 700.2000122070312,
+          "r_px": 47.65999984741211,
+          "diameter_mm": 23.83,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 136.0,
+          "sat_ring": 139.0,
+          "size_check_ok": true,
+          "label_by_size_only": "50 pt"
+        },
+        {
+          "x": 235.8000030517578,
+          "y": 925.800048828125,
+          "r_px": 53.79999923706055,
+          "diameter_mm": 26.9,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 171.9,
+          "sat_ring": 84.6,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 265.8000183105469,
+          "y": 483.0000305175781,
+          "r_px": 49.239999771118164,
+          "diameter_mm": 24.62,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 128.6,
+          "sat_ring": 129.7,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 573.0,
+          "y": 237.00001525878906,
+          "r_px": 52.60000038146973,
+          "diameter_mm": 26.3,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 139.7,
+          "sat_ring": 49.7,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        }
+      ],
+      "true_total": 3.0,
+      "correct": true,
+      "true_counts": {
+        "1 EGP": 2,
+        "50 pt": 2,
+        "25 pt": 0
+      },
+      "coins_right": 4,
+      "coins_true": 4
+    },
+    {
+      "image": "p4.jpg",
+      "sheet_found": true,
+      "coins": 4,
+      "total_egp": 2.5,
+      "by_type": {
+        "1 EGP": 1,
+        "50 pt": 3,
+        "25 pt": 0
+      },
+      "size_check_failed": 0,
+      "detail": [
+        {
+          "x": 568.2000122070312,
+          "y": 233.40000915527344,
+          "r_px": 52.52000045776367,
+          "diameter_mm": 26.26,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 139.2,
+          "sat_ring": 48.0,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 264.6000061035156,
+          "y": 904.2000122070312,
+          "r_px": 51.21000099182129,
+          "diameter_mm": 25.61,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 180.0,
+          "sat_ring": 144.7,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 558.6000366210938,
+          "y": 699.0,
+          "r_px": 47.79999923706055,
+          "diameter_mm": 23.9,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 134.9,
+          "sat_ring": 136.1,
+          "size_check_ok": true,
+          "label_by_size_only": "50 pt"
+        },
+        {
+          "x": 264.6000061035156,
+          "y": 483.0000305175781,
+          "r_px": 48.880001068115234,
+          "diameter_mm": 24.44,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 127.5,
+          "sat_ring": 126.9,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        }
+      ],
+      "true_total": 2.5,
+      "correct": true,
+      "true_counts": {
+        "1 EGP": 1,
+        "50 pt": 3,
+        "25 pt": 0
+      },
+      "coins_right": 4,
+      "coins_true": 4
+    },
+    {
+      "image": "p5.jpg",
+      "sheet_found": true,
+      "coins": 4,
+      "total_egp": 3.5,
+      "by_type": {
+        "1 EGP": 3,
+        "50 pt": 1,
+        "25 pt": 0
+      },
+      "size_check_failed": 0,
+      "detail": [
+        {
+          "x": 565.800048828125,
+          "y": 652.2000122070312,
+          "r_px": 50.170000076293945,
+          "diameter_mm": 25.09,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 129.5,
+          "sat_ring": 37.1,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 268.20001220703125,
+          "y": 899.4000244140625,
+          "r_px": 50.0,
+          "diameter_mm": 25.0,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 175.9,
+          "sat_ring": 154.1,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 576.6000366210938,
+          "y": 233.40000915527344,
+          "r_px": 52.380001068115234,
+          "diameter_mm": 26.19,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 139.1,
+          "sat_ring": 48.4,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 263.4000244140625,
+          "y": 450.6000061035156,
+          "r_px": 52.0,
+          "diameter_mm": 26.0,
+          "label": "1 EGP",
+          "value": 1.0,
+          "look": "bimetal",
+          "sat_centre": 138.3,
+          "sat_ring": 54.1,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        }
+      ],
+      "true_total": 3.5,
+      "correct": true,
+      "true_counts": {
+        "1 EGP": 3,
+        "50 pt": 1,
+        "25 pt": 0
+      },
+      "coins_right": 4,
+      "coins_true": 4
+    },
+    {
+      "image": "p6.jpg",
+      "sheet_found": true,
+      "coins": 4,
+      "total_egp": 1.75,
+      "by_type": {
+        "1 EGP": 0,
+        "50 pt": 3,
+        "25 pt": 1
+      },
+      "size_check_failed": 0,
+      "detail": [
+        {
+          "x": 256.20001220703125,
+          "y": 913.800048828125,
+          "r_px": 49.18000030517578,
+          "diameter_mm": 24.59,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 188.9,
+          "sat_ring": 170.1,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 237.00001525878906,
+          "y": 409.8000183105469,
+          "r_px": 48.89999961853027,
+          "diameter_mm": 24.45,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 142.5,
+          "sat_ring": 140.3,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 618.6000366210938,
+          "y": 186.60000610351562,
+          "r_px": 48.47999954223633,
+          "diameter_mm": 24.24,
+          "label": "50 pt",
+          "value": 0.5,
+          "look": "brass",
+          "sat_centre": 119.6,
+          "sat_ring": 121.9,
+          "size_check_ok": true,
+          "label_by_size_only": "1 EGP"
+        },
+        {
+          "x": 576.6000366210938,
+          "y": 653.4000244140625,
+          "r_px": 42.540000915527344,
+          "diameter_mm": 21.27,
+          "label": "25 pt",
+          "value": 0.25,
+          "look": "silver",
+          "sat_centre": 39.5,
+          "sat_ring": 42.9,
+          "size_check_ok": true,
+          "label_by_size_only": "25 pt"
+        }
+      ],
+      "true_total": 1.75,
+      "correct": true,
+      "true_counts": {
+        "1 EGP": 0,
+        "50 pt": 3,
+        "25 pt": 1
+      },
+      "coins_right": 4,
+      "coins_true": 4
+    }
+  ],
+  "totals_correct": "6/6",
+  "coins_classified_correctly": "24/24"
+}
