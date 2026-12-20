@@ -22,6 +22,31 @@ audited, with no neural network. It draws the lane, and warns when the car drift
 * No frame triggered the departure warning (> 0.5 m from centre): the car stays in its lane in all 3 clips, with offsets of
   at most 0.37 m. "Lane found" checks only that a line was fitted; correctness was checked by eye in the result videos.
 
+## Threshold comparison
+Each setting run on all 3 clips **without temporal smoothing**, so the detector's own quality shows
+(cell = lane found % · jitter in px; [`results/threshold_comparison.json`](results/threshold_comparison.json)).
+
+| Setting | solidWhiteRight (easy) | solidYellowLeft (easy) | challenge (hard) |
+|---|---|---|---|
+| Canny 30/90, edges only | 100.0% · 4.82 px | 100.0% · 3.89 px | 100.0% · 18.14 px |
+| Canny 50/150, edges only | 100.0% · 4.7 px | 100.0% · 3.55 px | 98.8% · 13.12 px |
+| Canny 100/200, edges only | 100.0% · 4.62 px | 100.0% · 3.42 px | 95.0% · 10.7 px |
+| Canny 30/90 + colour mask | 100.0% · 4.08 px | 100.0% · 3.16 px | 100.0% · 7.21 px |
+| Canny 50/150 + colour mask (chosen) | 100.0% · 4.12 px | 100.0% · 3.17 px | 100.0% · 7.24 px |
+| Canny 100/200 + colour mask | 100.0% · 4.12 px | 100.0% · 3.28 px | 100.0% · 7.1 px |
+| Hough 10 votes + colour mask | 100.0% · 4.28 px | 100.0% · 3.39 px | 100.0% · 8.4 px |
+| Hough 40 votes + colour mask | 100.0% · 3.47 px | 100.0% · 3.1 px | 99.8% · 7.35 px |
+
+**What it shows**
+* **Edges only, Canny thresholds are a trade-off on the hard clip:** a low threshold (30/90) always finds a line, but it
+  jumps around (18 px), because the edges of tree shadows and the concrete bridge get through. A high threshold (100/200) is
+  steadier (10.7 px) but **loses the lane in 5% of frames**, because faint paint edges are dropped too.
+* **The white/yellow colour mask removes the trade-off:** about 7 px and 100% found whatever the Canny threshold, because
+  only edges on lane paint survive. That is why the colour mask is part of the pipeline.
+* **Hough votes:** 10 votes accepts short noisy segments (more jitter on the hard clip); 40 is a little steadier on easy
+  roads but starts to miss frames on the hard one. 20 is the middle ground I kept.
+* On the easy clips every setting works: thresholds only matter where the road is hard.
+
 ## Pipeline ([`lanes.py`](lanes.py))
 1. **Grayscale + Gaussian blur** (5×5) → **Canny** edges (50/150).
 2. **Colour mask** for white and yellow paint (HLS), combined with the edges, to ignore shadow and concrete edges.

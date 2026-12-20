@@ -1,0 +1,173 @@
+{
+  "note": "no temporal smoothing; found_pct = mean of left/right; jitter = mean frame-to-frame px change",
+  "rows": [
+    {
+      "setting": "Canny 30/90, edges only",
+      "canny": [
+        30,
+        90
+      ],
+      "hough_votes": 20,
+      "colour_mask": false,
+      "challenge": {
+        "found_pct": 100.0,
+        "jitter_px": 18.14
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.82
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.89
+      }
+    },
+    {
+      "setting": "Canny 50/150, edges only",
+      "canny": [
+        50,
+        150
+      ],
+      "hough_votes": 20,
+      "colour_mask": false,
+      "challenge": {
+        "found_pct": 98.8,
+        "jitter_px": 13.12
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.7
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.55
+      }
+    },
+    {
+      "setting": "Canny 100/200, edges only",
+      "canny": [
+        100,
+        200
+      ],
+      "hough_votes": 20,
+      "colour_mask": false,
+      "challenge": {
+        "found_pct": 95.0,
+        "jitter_px": 10.7
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.62
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.42
+      }
+    },
+    {
+      "setting": "Canny 30/90 + colour mask",
+      "canny": [
+        30,
+        90
+      ],
+      "hough_votes": 20,
+      "colour_mask": true,
+      "challenge": {
+        "found_pct": 100.0,
+        "jitter_px": 7.21
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.08
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.16
+      }
+    },
+    {
+      "setting": "Canny 50/150 + colour mask (chosen)",
+      "canny": [
+        50,
+        150
+      ],
+      "hough_votes": 20,
+      "colour_mask": true,
+      "challenge": {
+        "found_pct": 100.0,
+        "jitter_px": 7.24
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.12
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.17
+      }
+    },
+    {
+      "setting": "Canny 100/200 + colour mask",
+      "canny": [
+        100,
+        200
+      ],
+      "hough_votes": 20,
+      "colour_mask": true,
+      "challenge": {
+        "found_pct": 100.0,
+        "jitter_px": 7.1
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.12
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.28
+      }
+    },
+    {
+      "setting": "Hough 10 votes + colour mask",
+      "canny": [
+        50,
+        150
+      ],
+      "hough_votes": 10,
+      "colour_mask": true,
+      "challenge": {
+        "found_pct": 100.0,
+        "jitter_px": 8.4
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 4.28
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.39
+      }
+    },
+    {
+      "setting": "Hough 40 votes + colour mask",
+      "canny": [
+        50,
+        150
+      ],
+      "hough_votes": 40,
+      "colour_mask": true,
+      "challenge": {
+        "found_pct": 99.8,
+        "jitter_px": 7.35
+      },
+      "solidWhiteRight": {
+        "found_pct": 100.0,
+        "jitter_px": 3.47
+      },
+      "solidYellowLeft": {
+        "found_pct": 100.0,
+        "jitter_px": 3.1
+      }
+    }
+  ]
+}

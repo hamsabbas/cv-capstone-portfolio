@@ -22,6 +22,8 @@ import numpy as np
 LANE_W_M = 3.7          # standard motorway lane width
 ALPHA = 0.25            # EMA smoothing: new = ALPHA * measured + (1 - ALPHA) * previous
 WARN_M = 0.5            # warn when the car is more than 0.5 m from the lane centre
+CANNY = (50, 150)       # Canny low / high threshold (chosen with the threshold comparison below)
+HOUGH_T = 20            # HoughLinesP accumulator threshold (votes needed for a segment)
 
 
 def roi_polygon(w, h):
@@ -32,7 +34,7 @@ def roi_polygon(w, h):
 def edges(frame, use_colour=True):
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     blur = cv2.GaussianBlur(gray, (5, 5), 0)
-    e = cv2.Canny(blur, 50, 150)
+    e = cv2.Canny(blur, *CANNY)
     if use_colour:  # lane paint is white or yellow: helps where shadows and concrete create edges
         hls = cv2.cvtColor(frame, cv2.COLOR_BGR2HLS)
         white = cv2.inRange(hls, (0, 200, 0), (180, 255, 255))
@@ -90,7 +92,7 @@ def process_clip(path, out_dir, smooth=True, use_colour=True, write=True):
     while ok:
         n += 1
         e = edges(frame, use_colour)
-        segs = cv2.HoughLinesP(e, 1, np.pi / 180, 20, minLineLength=20, maxLineGap=120)
+        segs = cv2.HoughLinesP(e, 1, np.pi / 180, HOUGH_T, minLineLength=20, maxLineGap=120)
         meas = side_lines(segs, w, h)
         for side in ("left", "right"):
             if side in meas:
@@ -143,6 +145,29 @@ def process_clip(path, out_dir, smooth=True, use_colour=True, write=True):
     return res, snap
 
 
+def threshold_comparison(clips):
+    """Run the detector WITHOUT smoothing (so the detector's own quality shows) for several thresholds."""
+    global CANNY, HOUGH_T
+    base = (CANNY, HOUGH_T)
+    configs = [("Canny 30/90, edges only", (30, 90), 20, False), ("Canny 50/150, edges only", (50, 150), 20, False),
+               ("Canny 100/200, edges only", (100, 200), 20, False),
+               ("Canny 30/90 + colour mask", (30, 90), 20, True), ("Canny 50/150 + colour mask (chosen)", (50, 150), 20, True),
+               ("Canny 100/200 + colour mask", (100, 200), 20, True),
+               ("Hough 10 votes + colour mask", (50, 150), 10, True), ("Hough 40 votes + colour mask", (50, 150), 40, True)]
+    table = []
+    for name, c, t, colour in configs:
+        CANNY, HOUGH_T = c, t
+        row = {"setting": name, "canny": list(c), "hough_votes": t, "colour_mask": colour}
+        for p in clips:
+            r, _ = process_clip(p, None, smooth=False, use_colour=colour, write=False)
+            row[p.stem] = {"found_pct": round((r["detected_pct"]["left"] + r["detected_pct"]["right"]) / 2, 1),
+                           "jitter_px": round(np.nanmean([v for v in r["jitter_px"].values() if v is not None]), 2)}
+        table.append(row)
+        print(json.dumps(row))
+    CANNY, HOUGH_T = base
+    return table
+
+
 def main():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from common.cvutils import ensure_dir, save_json, side_by_side
@@ -164,6 +189,8 @@ def main():
             f, e, v = snap
             cv2.imwrite(str(out / f"{p.stem}_steps.jpg"), side_by_side([f, e, v], 300, ["frame", "Canny + colour + ROI", "lanes + offset"]))
     save_json({"clips": rows}, out / "summary.json")
+    save_json({"note": "no temporal smoothing; found_pct = mean of left/right; jitter = mean frame-to-frame px change",
+               "rows": threshold_comparison(sorted(Path(a.input).glob("*.mp4")))}, out / "threshold_comparison.json")
 
 
 if __name__ == "__main__":
