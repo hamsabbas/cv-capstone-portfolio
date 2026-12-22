@@ -1,0 +1,173 @@
+{
+  "answers": 120,
+  "sheets": 6,
+  "filled_bubbles": {
+    "n": 120,
+    "min_ratio": 0.876,
+    "mean_ratio": 0.978
+  },
+  "empty_bubbles": {
+    "n": 360,
+    "max_ratio": 0.182,
+    "mean_ratio": 0.094
+  },
+  "perfect_threshold_range": [
+    0.2,
+    0.85
+  ],
+  "chosen_threshold": 0.45,
+  "rows": [
+    {
+      "threshold": 0.05,
+      "correct": 1,
+      "accuracy_pct": 0.8,
+      "false_double": 119,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.1,
+      "correct": 29,
+      "accuracy_pct": 24.2,
+      "false_double": 90,
+      "false_blank": 0,
+      "wrong_letter": 1
+    },
+    {
+      "threshold": 0.15,
+      "correct": 117,
+      "accuracy_pct": 97.5,
+      "false_double": 3,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.2,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.25,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.3,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.35,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.4,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.45,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.5,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.55,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.6,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.65,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.7,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.75,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.8,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.85,
+      "correct": 120,
+      "accuracy_pct": 100.0,
+      "false_double": 0,
+      "false_blank": 0,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.9,
+      "correct": 116,
+      "accuracy_pct": 96.7,
+      "false_double": 0,
+      "false_blank": 4,
+      "wrong_letter": 0
+    },
+    {
+      "threshold": 0.95,
+      "correct": 102,
+      "accuracy_pct": 85.0,
+      "false_double": 0,
+      "false_blank": 18,
+      "wrong_letter": 0
+    }
+  ]
+}

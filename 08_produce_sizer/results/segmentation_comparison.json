@@ -1,0 +1,59 @@
+{
+  "note": "same homography and measurement for all; only the segmentation changes",
+  "rows": [
+    {
+      "method": "fixed threshold 40",
+      "photos_with_2_fruits": "6/6",
+      "measured": 12,
+      "of": 12,
+      "mean_abs_error_mm": 32.7,
+      "mean_abs_error_pct": 52.01,
+      "max_abs_error_mm": 109.2
+    },
+    {
+      "method": "fixed threshold 60",
+      "photos_with_2_fruits": "3/6",
+      "measured": 12,
+      "of": 12,
+      "mean_abs_error_mm": 16.6,
+      "mean_abs_error_pct": 16.53,
+      "max_abs_error_mm": 84.6
+    },
+    {
+      "method": "fixed threshold 90",
+      "photos_with_2_fruits": "6/6",
+      "measured": 12,
+      "of": 12,
+      "mean_abs_error_mm": 3.2,
+      "mean_abs_error_pct": 4.15,
+      "max_abs_error_mm": 6.4
+    },
+    {
+      "method": "Otsu, saturation only",
+      "photos_with_2_fruits": "6/6",
+      "measured": 12,
+      "of": 12,
+      "mean_abs_error_mm": 2.5,
+      "mean_abs_error_pct": 2.96,
+      "max_abs_error_mm": 4.6
+    },
+    {
+      "method": "Otsu, saturation + darkness",
+      "photos_with_2_fruits": "6/6",
+      "measured": 12,
+      "of": 12,
+      "mean_abs_error_mm": 2.8,
+      "mean_abs_error_pct": 3.38,
+      "max_abs_error_mm": 5.4
+    },
+    {
+      "method": "Otsu + GrabCut (used)",
+      "photos_with_2_fruits": "6/6",
+      "measured": 12,
+      "of": 12,
+      "mean_abs_error_mm": 2.5,
+      "mean_abs_error_pct": 2.83,
+      "max_abs_error_mm": 5.4
+    }
+  ]
+}

@@ -41,6 +41,36 @@ Official diameters: 1 EGP 25 mm (bimetallic, brass-plated centre in a nickel-pla
 25 pt 21 mm (nickel-plated steel). Sources: numista.com, ucoin.net. A ruler gave 25 / 23 / 21 mm on the first reading and
 24 / 22 / 20 mm on a second one, so a ruler read by eye is about ±1 mm.
 
+## Hough threshold comparison ([`compare_hough.py`](compare_hough.py))
+Same 6 photos and the same classification; only HoughCircles' thresholds change: **param2** (accumulator votes a circle
+needs) and **param1** (the Canny edge threshold inside HoughCircles). Scored against the 24 coins I placed
+([table](results/hough_comparison.json)).
+
+| param1 | param2 | Coins found | False circles | Classified right | Totals right |
+|---|---|---|---|---|---|
+| 120 | 10 | 24/24 | 46 | 24/24 | 0/6 |
+| 120 | 15 | 24/24 | 3 | 24/24 | 3/6 |
+| 120 | 20 | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 25 | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 30 (chosen) | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 40 | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 50 | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 60 | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 70 | 24/24 | 0 | 24/24 | 6/6 |
+| 120 | 80 | 23/24 | 0 | 23/24 | 5/6 |
+| 120 | 90 | 23/24 | 0 | 23/24 | 5/6 |
+| 120 | 100 | 19/24 | 0 | 19/24 | 2/6 |
+| 120 | 120 | 10/24 | 0 | 10/24 | 0/6 |
+| 60 | 30 | 24/24 | 0 | 24/24 | 6/6 |
+| 200 | 30 | 13/24 | 0 | 13/24 | 0/6 |
+
+* **param2 is a trade-off, with a wide safe range:** from **20 to 70** every coin is found, with no false circles and 6/6 totals.
+  * **Too low** (10): **46 false circles**: the paper's texture and the coins' engraving get enough votes. Every total is wrong.
+  * **Too high** (≥ 80): coins start to be missed (14 of 24 at 120), the coins with the weakest edges first.
+* **param1 matters more than expected:** at 200 the edge detector keeps only very strong edges, and **11 coins disappear**
+  even with the chosen param2. At 60 it still works.
+* The chosen values (120 / 30) are well inside the safe range, so a darker photo or a worn coin still has margin.
+
 ## How to run
 ```bash
 pip install -r ../requirements.txt

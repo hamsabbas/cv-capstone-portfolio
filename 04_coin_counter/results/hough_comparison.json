@@ -1,0 +1,147 @@
+{
+  "chosen": {
+    "param1": 120,
+    "param2": 30
+  },
+  "param2_range_with_no_errors": [
+    20,
+    70
+  ],
+  "rows": [
+    {
+      "param1": 120,
+      "param2": 10,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 46,
+      "classified_correctly": "24/24",
+      "totals_correct": "0/6"
+    },
+    {
+      "param1": 120,
+      "param2": 15,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 3,
+      "classified_correctly": "24/24",
+      "totals_correct": "3/6"
+    },
+    {
+      "param1": 120,
+      "param2": 20,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 25,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 30,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 40,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 50,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 60,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 70,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 120,
+      "param2": 80,
+      "coins_found": "23/24",
+      "missed": 1,
+      "false_circles": 0,
+      "classified_correctly": "23/24",
+      "totals_correct": "5/6"
+    },
+    {
+      "param1": 120,
+      "param2": 90,
+      "coins_found": "23/24",
+      "missed": 1,
+      "false_circles": 0,
+      "classified_correctly": "23/24",
+      "totals_correct": "5/6"
+    },
+    {
+      "param1": 120,
+      "param2": 100,
+      "coins_found": "19/24",
+      "missed": 5,
+      "false_circles": 0,
+      "classified_correctly": "19/24",
+      "totals_correct": "2/6"
+    },
+    {
+      "param1": 120,
+      "param2": 120,
+      "coins_found": "10/24",
+      "missed": 14,
+      "false_circles": 0,
+      "classified_correctly": "10/24",
+      "totals_correct": "0/6"
+    },
+    {
+      "param1": 60,
+      "param2": 30,
+      "coins_found": "24/24",
+      "missed": 0,
+      "false_circles": 0,
+      "classified_correctly": "24/24",
+      "totals_correct": "6/6"
+    },
+    {
+      "param1": 200,
+      "param2": 30,
+      "coins_found": "13/24",
+      "missed": 11,
+      "false_circles": 0,
+      "classified_correctly": "13/24",
+      "totals_correct": "0/6"
+    }
+  ]
+}

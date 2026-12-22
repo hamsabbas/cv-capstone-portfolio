@@ -25,18 +25,26 @@ PX_PER_MM = 5.0
 BORDER_MM = 8   # ignore the sheet edge (shadows, background showing at the border)
 
 
-def segment(sheet):
+def segment(sheet, method="otsu+grabcut", fixed=60):
+    """method: "otsu+grabcut" (used), "otsu" (no GrabCut), "otsu-saturation" (colour only, no GrabCut),
+    "fixed" (score > fixed, no GrabCut) - the last three exist for the segmentation comparison."""
     hsv = cv2.cvtColor(sheet, cv2.COLOR_BGR2HSV)
     # produce = coloured and/or darker than white paper
-    score = cv2.addWeighted(hsv[..., 1], 0.6, 255 - hsv[..., 2], 0.4, 0)
+    if method == "otsu-saturation":
+        score = hsv[..., 1].copy()
+    else:
+        score = cv2.addWeighted(hsv[..., 1], 0.6, 255 - hsv[..., 2], 0.4, 0)
     score = cv2.GaussianBlur(score, (7, 7), 0)
-    _, mask = cv2.threshold(score, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    if method == "fixed":
+        _, mask = cv2.threshold(score, fixed, 255, cv2.THRESH_BINARY)
+    else:
+        _, mask = cv2.threshold(score, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     b = int(BORDER_MM * PX_PER_MM)
     mask[:b] = mask[-b:] = 0; mask[:, :b] = mask[:, -b:] = 0
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
     # GrabCut refinement seeded by the Otsu mask
-    if mask.any():
+    if method == "otsu+grabcut" and mask.any():
         gc = np.where(mask > 0, cv2.GC_PR_FGD, cv2.GC_BGD).astype(np.uint8)
         gc[cv2.erode(mask, np.ones((25, 25), np.uint8)) > 0] = cv2.GC_FGD
         bg, fg = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)

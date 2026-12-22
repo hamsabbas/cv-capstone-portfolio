@@ -23,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.cvutils import a4_homography, draw_quad, ensure_dir, list_images, read_image, save_json, side_by_side
 
 PX_PER_MM = 4.0
+HOUGH_PARAM1 = 120   # Canny high threshold inside HoughCircles
+HOUGH_PARAM2 = 30    # accumulator votes needed for a circle (lower = more circles, also false ones)
 
 
 def radial_radius(lab, paper, x, y, r, n_rays=72, thr=10.0):
@@ -61,7 +63,7 @@ def detect_coins(sheet, cfg):
     dmin = min(d["diameter_mm"] for d in cfg["denominations"]) - 3
     dmax = max(d["diameter_mm"] for d in cfg["denominations"]) + 3
     circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1.2, minDist=dmin * PX_PER_MM * 0.9,
-                               param1=120, param2=30,
+                               param1=HOUGH_PARAM1, param2=HOUGH_PARAM2,
                                minRadius=int(dmin / 2 * PX_PER_MM), maxRadius=int(dmax / 2 * PX_PER_MM))
     coins = []
     if circles is None:

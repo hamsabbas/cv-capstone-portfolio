@@ -51,6 +51,30 @@ calibrated plane, and gives a simple colour grade.
 * **Height is not measured.** One top-down photo cannot see how tall a fruit is. Round fruit bulging above the paper
   makes its outline look slightly larger or smaller than its true footprint, which is the main source of the ±3 mm error.
 
+## Segmentation comparison ([`compare_segmentation.py`](compare_segmentation.py))
+Same photos, same A4 homography, same measurement; **only the way fruit is separated from paper changes**.
+Scored against the 12 ruler measurements ([table](results/segmentation_comparison.json)).
+
+| Segmentation | Photos with exactly 2 fruits | Mean length error | Worst error |
+|---|---|---|---|
+| fixed threshold 40 | 6/6 | 32.7 mm (52.01%) | 109.2 mm |
+| fixed threshold 60 | 3/6 | 16.6 mm (16.53%) | 84.6 mm |
+| fixed threshold 90 | 6/6 | 3.2 mm (4.15%) | 6.4 mm |
+| Otsu, saturation only | 6/6 | 2.5 mm (2.96%) | 4.6 mm |
+| Otsu, saturation + darkness | 6/6 | 2.8 mm (3.38%) | 5.4 mm |
+| Otsu + GrabCut (used) | 6/6 | 2.5 mm (2.83%) | 5.4 mm |
+
+![segmentation](results/segmentation_comparison.jpg)
+
+* **A fixed threshold is risky:** at 40 or 60 the grey shadow on the paper next to the banana is counted as fruit
+  (the banana's box grows to 185 × 124 mm, picture above), and the right value depends on the light in each photo.
+  Only 90 happened to work here.
+* **Otsu chooses the threshold for every photo by itself**, so it works on all 6 without tuning.
+* **GrabCut helps, but less than I expected:** from 3.38% to 2.83% mean error. Fruit on white paper is an easy case;
+  GrabCut matters more on busy backgrounds.
+* **Saturation alone does as well here** (2.96%, worst 4.6 mm), because all my fruits are strongly coloured. I kept
+  saturation + darkness + GrabCut, because darkness is what separates **brown or pale** produce (potatoes, onions) from paper.
+
 ## How to run
 ```bash
 pip install -r ../requirements.txt

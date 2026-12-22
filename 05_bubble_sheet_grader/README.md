@@ -31,6 +31,30 @@ checked against what was actually filled on paper (`truth.csv`). The 1 double ma
 * **Privacy.** The sheets had real names and IDs written on them. `redact.py` uses the same homography to blur the
   Name/ID line before the photos were added to this public repo.
 
+## Threshold comparison ([`compare_thresholds.py`](compare_thresholds.py))
+Each sheet is read once, then the answers are decided again with a single "filled" threshold from 0.05 to 0.95, and
+each threshold is scored against the 120 answers I wrote down ([full table](results/threshold_comparison.json)).
+
+![thresholds](results/threshold_comparison.png)
+
+| Threshold | Answers right | False "double" | False "blank" | Wrong letter |
+|---|---|---|---|---|
+| 0.10 | **29/120** | 90 | 0 | 1 |
+| 0.15 | **117/120** | 3 | 0 | 0 |
+| 0.20 | **120/120** | 0 | 0 | 0 |
+| 0.45 (chosen) | **120/120** | 0 | 0 | 0 |
+| 0.85 | **120/120** | 0 | 0 | 0 |
+| 0.90 | **116/120** | 0 | 4 | 0 |
+| 0.95 | **102/120** | 0 | 18 | 0 |
+
+* **Every threshold from 0.20 to 0.85 reads all 120 answers correctly.**
+  The reason is the gap between the two groups of bubbles: empty bubbles never go above a fill ratio of
+  **0.182**, and filled ones never drop below **0.876** (right-hand chart).
+* **Too low** (≤ 0.15): the printed ring and scanner noise of empty bubbles count as marks, so questions become false "doubles".
+* **Too high** (≥ 0.90): bubbles that are filled but not perfectly black are missed and become false "blanks".
+* The chosen value, **0.45**, sits near the middle of the safe range, so a lighter pen or a darker photo still has
+  room on both sides. The grader also keeps an "unsure" band (0.25–0.45) that flags faint marks for review instead of guessing.
+
 ## How to run
 ```bash
 pip install -r ../requirements.txt
