@@ -53,6 +53,7 @@ NN_project_name/
     *.py                   the code
     data/                  my input photos / videos (or how to get them)
     results/               figures, videos and summary.json written by the code
+tests/                     synthetic code-path tests: python tests/run_tests.py (8/8 pass)
 requirements.txt
 ```
 
