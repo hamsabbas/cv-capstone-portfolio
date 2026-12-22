@@ -2,8 +2,8 @@
 
 Screens paediatric **chest X-rays** for **pneumonia** (normal / abnormal) with a transfer-learned CNN, and reports it the
 way a screening test must be reported on **imbalanced** data: sensitivity, specificity, precision, a confusion matrix,
-ROC-AUC, a threshold chosen for screening, and occlusion maps showing where the model looks.
-Stretch goal: **diabetic retinopathy**, with results **stratified by severity grade**.
+ROC-AUC, a threshold chosen for screening, and occlusion maps showing where the model looks, including a measured check
+of whether it relies on the image borders. Stretch goal: **diabetic retinopathy**, with results **stratified by severity grade**.
 
 *A course project on a public research dataset, not a medical device.*
 
@@ -18,77 +18,94 @@ validation, 62.5% in test, so **accuracy alone is misleading**.
 | Model (threshold 0.5 unless stated) | Sensitivity | Specificity | Precision | F1 | ROC-AUC | Missed cases | False alarms |
 |---|---|---|---|---|---|---|---|
 | HOG + logistic regression (balanced) | 98.7% | 71.4% | 85.2% | 0.914 | **0.964** | 5 | 67 |
-| MobileNetV2 frozen + head (class weights) | 94.4% | 85.9% | 91.8% | 0.930 | **0.968** | 22 | 33 |
-| MobileNetV2 frozen, **no** class weights | 97.2% | 71.4% | 85.0% | 0.907 | **0.971** | 11 | 67 |
-| MobileNetV2 fine-tuned (class weights) | 98.2% | 67.5% | 83.4% | 0.902 | **0.970** | 7 | 76 |
-| **Fine-tuned, screening threshold 0.7** (chosen on validation) | **96.9% | 76.5% | 87.3% | 0.919 | **0.970** | 12 | 55** |
+| MobileNetV2 frozen + head (class weights) | 95.6% | 81.2% | 89.5% | 0.924 | **0.971** | 17 | 44 |
+| MobileNetV2 frozen, **no** class weights | 97.2% | 63.7% | 81.7% | 0.888 | **0.969** | 11 | 85 |
+| MobileNetV2 fine-tuned (class weights) | 98.5% | 62.8% | 81.5% | 0.892 | **0.967** | 6 | 87 |
+| **Fine-tuned, screening threshold 0.8** (chosen on validation) | **96.4% | 78.6% | 88.3% | 0.922 | **0.967** | 14 | 50** |
 
 Confusion matrices: [HOG](results/cm_hog.png) · [frozen](results/cm_frozen.png) · [fine-tuned](results/cm_finetuned.png) · [training curves](results/training.png).
+All numbers are from one run, saved in [`run_in_colab.ipynb`](run_in_colab.ipynb) with its outputs.
 
 ### What the numbers say
-* **The CNN ranks better, but only a little.** ROC-AUC: HOG 0.964 → frozen 0.968 → fine-tuned 0.970.
+* **The CNN ranks only a little better than HOG.** ROC-AUC: HOG 0.964, frozen MobileNetV2 0.971, fine-tuned 0.967.
   Pneumonia on an X-ray is largely a **texture and brightness** change (white, cloudy lung areas), which HOG already captures well.
-  The ROC curves (top) show where the CNN is better: at **low false-alarm rates** (the left side of the curve).
-* **The threshold matters more than the model.** At 0.5 the fine-tuned model has high sensitivity (98.2%) but clears only
-  67.5% of normal X-rays. The test set has fewer pneumonia cases (62.5%) than training (74%), so a model tuned on training
-  data over-calls pneumonia. Choosing the threshold on **validation** for **sensitivity ≥ 95%** gave 0.7; applied once to test it keeps
-  **96.9%** sensitivity and raises specificity to **76.5%** (false alarms 76 → 55).
-* **Class weights move the operating point, not the ranking.** With and without class weights the AUC is the same
-  (0.968 vs 0.971); weights trade missed cases (11 → 22) for fewer false alarms (67 → 33). A threshold can do the same job.
-* **Fine-tuning helped little here** (AUC +0.002): with 4,708 small images, the frozen ImageNet features were already good.
+  The ROC curves show where the CNN is better: at **low false-alarm rates** (the left side of the curve).
+* **The threshold matters more than the model.** At 0.5 the fine-tuned model catches 98.5% of pneumonia cases but clears only
+  62.8% of normal X-rays: the test set has fewer pneumonia cases (62.5%) than training (74%), so a model tuned on
+  training data over-calls pneumonia. Choosing the threshold on **validation** for **sensitivity ≥ 95%** gave 0.8; applied once to test
+  it keeps **96.4%** sensitivity and raises specificity to **78.6%** (false alarms 87 → 50).
+* **Class weights move the operating point, not the ranking:** AUC 0.971 with weights vs 0.969 without; at 0.5 the weights trade
+  a few more missed cases (11 → 17) for far fewer false alarms (85 → 44). Choosing a threshold can do the same job.
+* **Fine-tuning did not help here:** with 4,708 small images, the frozen ImageNet features were already as good (AUC 0.971 vs 0.967).
+* **Run-to-run variation:** an earlier run of the same notebook gave AUC 0.968 (frozen) and 0.970 (fine-tuned), and a screening
+  threshold of 0.7 (sensitivity 96.9%, specificity 76.5%). GPU training is not perfectly repeatable, so differences
+  of about ±0.005 AUC between these models are within the noise and should not be read as one model beating another.
 
 ### Threshold comparison (fine-tuned model, test set)
 | Threshold | Sensitivity | Specificity | Missed cases | False alarms |
 |---|---|---|---|---|
-| 0.10 | 100.0% | 42.7% | 0 | 134 |
-| 0.30 | 99.0% | 56.8% | 4 | 101 |
-| 0.50 | 98.2% | 67.5% | 7 | 76 |
-| 0.70 (screening) | 96.9% | 76.5% | 12 | 55 |
-| 0.90 | 93.8% | 87.6% | 24 | 29 |
-| 0.95 | 91.3% | 90.6% | 34 | 22 |
+| 0.10 | 99.7% | 36.8% | 1 | 148 |
+| 0.30 | 99.5% | 50.8% | 2 | 115 |
+| 0.50 | 98.5% | 62.8% | 6 | 87 |
+| 0.70 | 97.2% | 73.1% | 11 | 63 |
+| 0.80 (screening) | 96.4% | 78.6% | 14 | 50 |
+| 0.90 | 95.1% | 85.0% | 19 | 35 |
+| 0.95 | 92.8% | 89.7% | 28 | 24 |
 
 For screening, a **missed case** is the costly error, so the threshold is set for high sensitivity and the false alarms are
-accepted as follow-up tests. Lower thresholds catch everything but flag most normal X-rays.
+accepted as follow-up tests.
 
-## Interpretability: occlusion maps
-A grey patch slides over the X-ray; **red** = covering that area lowers the pneumonia score (evidence for pneumonia),
-**blue** = evidence against.
+## Interpretability: occlusion maps, and a check on the image borders
+A grey patch slides over the X-ray; **red** = covering that area lowers the pneumonia score (evidence for pneumonia), **blue** = against.
 
 ![occlusion](results/occlusion.png)
 
-* In a correctly caught case the evidence sits in the **lower lung**, where the cloudy area is: the model looks at the right place.
-* **Warning sign:** in the false alarm and the first caught case, some red is in the **bottom corners, outside the lungs**.
-  The model has partly learned something about the image border (patient position, the X-ray's edge or labels), not only
-  the lungs. This is a known risk with chest X-ray datasets, and the reason interpretability is worth checking.
+Looking at a few maps, some red sits in the **bottom corners, outside the lungs**, which could mean the model learned
+something about the image border (patient position, the X-ray's edge, labels) instead of the lungs. So I **measured** it:
+
+| Model | Share of pneumonia evidence in the outer border band (16 px of 128) | Sensitivity / specificity at its screening threshold | AUC |
+|---|---|---|---|
+| Expected if location did not matter | 43.8% (the band's share of the image) | | |
+| Trained on full X-rays | **45.9%** | 96.4% / 78.6% (threshold 0.8) | 0.967 |
+| Retrained on X-rays **cropped** to the central 75% | 62.6% (of its own, cropped image) | 97.2% / 75.6% (threshold 0.55) | 0.966 |
+
+![full vs cropped](results/occlusion_full_vs_cropped.png)
+
+* **The worry was not confirmed:** over 60 test X-rays (30 normal, 30 pneumonia), the full-image model puts **45.9%** of its evidence in the
+  border band, almost exactly the 43.8% expected by area. The corners I noticed were in a few individual maps, not a general habit.
+* **Cropping did not change accuracy** (AUC 0.967 → 0.966), and the cropped model's evidence simply moves to the edges of its new,
+  smaller image (62.6%), mostly the **lower lung corners**, where consolidation and fluid often show on chest X-rays.
+* **Lesson:** a few occlusion maps are easy to over-read; measuring on many images corrected my first impression.
+  A stricter test would use lung masks (evidence inside vs outside the lungs), which this dataset does not provide.
 
 ## Stretch goal: diabetic retinopathy, stratified by severity
 **RetinaMNIST+** (DeepDRiD, 128×128, 5 grades). The same recipe trained as a screen, **grade 0 = normal, grades 1–4 = abnormal**;
-threshold 0.55 chosen on validation for sensitivity ≥ 90%. Test: sensitivity **82.3%**,
-specificity 70.7%, AUC **0.848**.
+threshold 0.6 chosen on validation for sensitivity ≥ 90%. Test: sensitivity **81.9%**,
+specificity 73.6%, AUC **0.848**.
 
 | True grade | Test images | Flagged abnormal |
 |---|---|---|
-| 0 | 174 | 29.3% |
+| 0 | 174 | 26.4% |
 | 1 | 46 | 60.9% |
-| 2 | 92 | 82.6% |
+| 2 | 92 | 81.5% |
 | 3 | 68 | 94.1% |
 | 4 | 20 | 90.0% |
 
 ![grades](results/retina_by_grade.png)
 
-**The screen is much better at catching severe disease:** only 60.9% of grade-1 (mild) cases are flagged, but
+**The screen is much better at catching severe disease:** 60.9% of grade-1 (mild) cases are flagged, but
 94.1% of grade 3 and 90.0% of grade 4 (only 20 images). A single "sensitivity 82%" hides this:
-stratifying by severity shows that the cases it misses are mostly the mild ones, which is the more acceptable kind of miss.
-Retina screening is clearly harder than X-rays here (AUC 0.85 vs 0.97), with only 1,080 training images.
+stratifying by severity shows that the cases it misses are mostly the mild ones. Retina screening is clearly harder than X-rays
+here (AUC 0.85 vs 0.97), with only 1,080 training images.
 
 ## How to run
-Open `run_in_colab.ipynb` in Google Colab → **Runtime → Change runtime type → T4 GPU** → **Run all** (about 15 minutes).
+Open `run_in_colab.ipynb` in Google Colab → **Runtime → Change runtime type → T4 GPU** → **Run all** (about 20 minutes).
 The notebook downloads the data itself, and the saved copy contains the outputs of the run reported above.
 
 ## Limitations
 * Small 128×128 images: real screening uses full-resolution X-rays.
 * The test set's class balance differs from training's; a deployed screen would need its threshold re-checked on local data.
-* The occlusion maps show some reliance on image borders, which should be fixed (e.g. by cropping to the lungs) before trusting the model.
+* The border check uses a fixed band, not real lung masks.
 
 ## Citation
 Yang, J. et al. *MedMNIST v2: A large-scale lightweight benchmark for 2D and 3D biomedical image classification.*

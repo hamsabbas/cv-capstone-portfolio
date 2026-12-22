@@ -20,7 +20,7 @@ comes from my own photos, videos and measurements unless the data column says ot
 | 11 | [Build-Your-Own ISP (Gradio app)](11_isp_demo/) | 2 | White balance worth **~8 dB**; my demosaic = OpenCV's (28.9 dB) | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/11_isp_demo/run_in_colab.ipynb) |
 | 12 | [AR Exhibit Guide](12_ar_marker_guide/) | 2 | **100%** detection (719 frames), 0.55 px reprojection; A4 measured within 4% | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/12_ar_marker_guide/run_in_colab.ipynb) |
 | 14 | [Arabic Handwritten Characters](14_arabic_char_classifier/) | 3 | **96.2%** on AHCD test; my handwriting **86.3%** letters, **65%** words | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/14_arabic_char_classifier/run_in_colab.ipynb) |
-| 18 | [Medical Imaging Screening (X-ray pneumonia + retinopathy)](18_medical_screening/) | 3 | Chest X-ray AUC **0.970**; screening threshold: sensitivity **96.9%**, specificity 76.5%; retinopathy results by severity grade | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/18_medical_screening/run_in_colab.ipynb) |
+| 18 | [Medical Imaging Screening (X-ray pneumonia + retinopathy)](18_medical_screening/) | 3 | Chest X-ray AUC **0.97**; screening threshold: sensitivity **96.4%**, specificity 78.6%; measured border check; retinopathy by severity grade | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/18_medical_screening/run_in_colab.ipynb) |
 
 ## Methods and data
 | # | Main methods | Data |
