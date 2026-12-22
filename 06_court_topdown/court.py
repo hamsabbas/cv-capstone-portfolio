@@ -36,7 +36,15 @@ def line_mask(img):
     _, th = cv2.threshold(tophat, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     whiteish = ((hsv[..., 1] < 70) & (hsv[..., 2] > 120)).astype(np.uint8) * 255
     m = cv2.bitwise_and(th, whiteish)
-    return cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    # the court's painted lines form ONE connected network: keep the largest connected component
+    # (drops bright wall strips, players' white clothes, lamps and other isolated bright things)
+    bridged = cv2.dilate(m, np.ones((5, 5), np.uint8))              # close tiny gaps in the paint
+    n, lab, st, _ = cv2.connectedComponentsWithStats(bridged)
+    if n > 1:
+        big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        m = cv2.bitwise_and(m, np.uint8(lab == big) * 255)
+    return m
 
 
 def refine_line(mask_pts, rho, theta, band=8, iters=3):

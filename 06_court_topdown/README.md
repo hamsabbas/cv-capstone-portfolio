@@ -51,6 +51,20 @@ detected lines, which is why line fitting is better than looking for the corners
   the stands that show the full court). It works on a synthetic court ([`../tests`](../tests)), but none of my photos shows
   a full court, so the key version is the one used here.
 
+## Tested on public photos (both fail, and why)
+To see how far the method generalises, I ran the fully automatic version ([`court.py`](court.py)) on two freely licensed
+tennis-court photos from Wikimedia Commons (not stored here, only linked):
+
+| Photo | Licence / author | Result | Why |
+|---|---|---|---|
+| [Royal Kings Park tennis court](https://commons.wikimedia.org/wiki/File:Royal_Kings_Park_tennis_court.jpg) | CC BY-SA 4.0, Orderinchaos | court not found | Taken standing on the court: the near court's corners are outside the picture and several courts overlap, the same problem as my own floor-level photos. |
+| [Aerial view of tennis courts in Cologne](https://commons.wikimedia.org/wiki/File:Aerial_view_of_tennis_courts_in_Cologne,_Germany_(51226671348).jpg) | CC BY 2.0, dronepicr | court not found | A good viewpoint, but the clay-court lines are only about 2 px wide and just 10–20 grey levels brighter than the clay (I measured profiles across them), about the same as the clay's own texture and puddles; and with 8 separate courts there is no single "court outline" to find. |
+
+**Lesson:** the method needs (1) a viewpoint from above that shows one court's whole outline and (2) lines with clear contrast.
+My window photo has both, which is why the key-based version works there. Tuning thresholds until the Cologne photo
+"works" would only fit the method to one image. Since these tests, `court.py` keeps only the **largest connected network**
+of line pixels, so bright walls, clothing and lamps next to a court are ignored (synthetic test still passes).
+
 ## How to run
 ```bash
 pip install -r ../requirements.txt
