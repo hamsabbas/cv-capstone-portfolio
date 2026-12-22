@@ -1,9 +1,9 @@
-# Computer Vision Capstone & Portfolio — 10 projects
+# Computer Vision Capstone & Portfolio — 11 projects
 
 **Hams Abbas** · CSE381/CSE5635 Computer Vision · MSA University · Fall 2026
 Course instructor: Prof. Ghada Abdelhady · TA: Eng. Youmna Ahmed
 
-Ten projects from the course's Capstone & Portfolio Project Catalog: **5 from Tier 1, 4 from Tier 2 and 1 from Tier 3**.
+Eleven projects from the course's Capstone & Portfolio Project Catalog: **5 from Tier 1, 4 from Tier 2 and 2 from Tier 3**.
 Every project runs in **Google Colab** (open its `run_in_colab.ipynb`, then *Runtime → Run all*), and every number below
 comes from my own photos, videos and measurements unless the data column says otherwise.
 
@@ -20,6 +20,7 @@ comes from my own photos, videos and measurements unless the data column says ot
 | 11 | [Build-Your-Own ISP (Gradio app)](11_isp_demo/) | 2 | White balance worth **~8 dB**; my demosaic = OpenCV's (28.9 dB) | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/11_isp_demo/run_in_colab.ipynb) |
 | 12 | [AR Exhibit Guide](12_ar_marker_guide/) | 2 | **100%** detection (719 frames), 0.55 px reprojection; A4 measured within 4% | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/12_ar_marker_guide/run_in_colab.ipynb) |
 | 14 | [Arabic Handwritten Characters](14_arabic_char_classifier/) | 3 | **96.2%** on AHCD test; my handwriting **86.3%** letters, **65%** words | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/14_arabic_char_classifier/run_in_colab.ipynb) |
+| 18 | [Medical Imaging Screening (X-ray pneumonia + retinopathy)](18_medical_screening/) | 3 | Chest X-ray AUC **0.970**; screening threshold: sensitivity **96.9%**, specificity 76.5%; retinopathy results by severity grade | [Open](https://colab.research.google.com/github/hamsabbas/cv-capstone-portfolio/blob/main/18_medical_screening/run_in_colab.ipynb) |
 
 ## Methods and data
 | # | Main methods | Data |
@@ -34,10 +35,11 @@ comes from my own photos, videos and measurements unless the data column says ot
 | 11 | Simulated RGGB RAW, black level, own bilinear demosaic, white balance, gamma | 5 of my photos as samples |
 | 12 | ArUco, self-calibration (Zhang), solvePnP, info cards; 3 markers | 2 videos of my printed markers |
 | 14 | HOG+kNN vs MobileNetV2 fine-tuned; my own segmentation + word reader | AHCD + 4 photos of my handwriting |
+| 18 | HOG + logistic regression vs MobileNetV2 (frozen, fine-tuned), class weights, validation-chosen threshold, occlusion maps | Public MedMNIST+ (PneumoniaMNIST+, RetinaMNIST+) |
 
 ## How each project is evaluated
 Each README reports a **measurable** result against something independent of the method: a ruler (fruit, coins), an
-answer key I filled myself (bubble sheets), the official test split (AHCD), what I wrote by hand (Arabic words), the
+answer key I filled myself (bubble sheets), the official test splits (AHCD, MedMNIST+), what I wrote by hand (Arabic words), the
 known size of an A4 sheet (AR, coins, fruit), or template lines that were **not** used to compute the result (court arcs,
 ruled lines on the scanned pages). Each README also lists the **problems I found** on real data and how I fixed them,
 and the limitations that remain.
@@ -66,5 +68,5 @@ Photos with other people's faces or real names were not published: the bubble sh
 (`05_bubble_sheet_grader/redact.py`), and court photos taken during a game were left out.
 
 ## Licence
-MIT ([LICENSE](LICENSE)) for my code. Third-party data keeps its own licence: AHCD (El-Sawy, Loey & El-Bakry, 2017) and
-Udacity's CarND-LaneLines-P1 test videos (MIT).
+MIT ([LICENSE](LICENSE)) for my code. Third-party data keeps its own licence: AHCD (El-Sawy, Loey & El-Bakry, 2017),
+Udacity's CarND-LaneLines-P1 test videos (MIT), and MedMNIST+ (Yang et al., 2023).
